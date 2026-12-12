@@ -1,0 +1,9 @@
+google-adk : 2.16.1
+langfuse   : 4.18.0
+TODO 2 guard (is_instrumented_by_opentelemetry): True
+TODO 3 guard (instruction + say_hello in tools): True
+TODO 5 guard (output_key + placeholder + edges): True | so edge: 2
+TODO 6 guard (predefined_trace_id is not None): True | vi du trace id: 9e5d24a14555add883acfee99a4c3de0
+
+TODO 4 va TODO 7 la loi goi propagate_attributes()/create_score() voi gia tri co dinh
+theo CHECKPOINTS.md; chi kiem chung duoc khi chay that voi key Langfuse + GOOGLE_API_KEY.

@@ -1,0 +1,8 @@
+# Thu nghiem CP2: sua mot bundle DA dang ky trong registry (production = v2)
+$ sed -i 's/temperature: 0.2/temperature: 0.25/' release/bundles/v2.yaml
+$ python src/run.py eval --label production
+File release/bundles/v2.yaml đã bị sửa sau khi đăng ký: digest sha256:b3f1483506261f38 khác sha256:69fc42133faa3405 trong registry. Version là bất biến — hoàn tác thay đổi và tạo bundle mới.
+
+# Da hoan tac: restore v2.yaml -> digest khop lai voi registry
+production -> v2 sha256:69fc42133faa3405 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production

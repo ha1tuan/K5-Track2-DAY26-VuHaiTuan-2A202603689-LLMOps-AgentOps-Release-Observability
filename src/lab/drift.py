@@ -23,8 +23,13 @@ def psi(expected: dict, actual: dict, eps: float = 1e-4) -> float:
     PSI = sum over k of (a_k - e_k) * ln(a_k / e_k), với e_k = max(expected[k], eps), a_k = max(actual[k], eps).
     Category thiếu trong một dict được coi là tỉ lệ 0 (rồi áp eps). Lấy hợp các key của hai dict.
     """
-    # TODO B2
-    raise NotImplementedError("TODO B2: psi")
+    # Lấy hợp các key của hai dict: category chỉ xuất hiện ở một bên vẫn phải được tính.
+    total = 0.0
+    for k in set(expected) | set(actual):
+        e = max(expected.get(k, 0.0), eps)   # eps tránh chia cho 0 / log(0) khi một bên có tỉ lệ 0
+        a = max(actual.get(k, 0.0), eps)
+        total += (a - e) * math.log(a / e)
+    return total
 
 
 def drift_level(value: float) -> str:

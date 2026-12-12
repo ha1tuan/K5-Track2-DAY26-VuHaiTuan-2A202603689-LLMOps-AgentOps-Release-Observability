@@ -1,0 +1,5 @@
+[trace] Chưa có key Langfuse trong .env -> chạy không gửi trace.
+v2.yaml [sha256:69fc42133faa3405] dataset ds-4a7fcec9e0
+  n=20 (chấm 20, coverage 100.0%) | score 85.0% [cat 80.0%, pri 85.0%, esc 90.0%] | json_valid 90.0% | tool_err 0.0% | p95 1170 ms | cost/item $0.000099
+  report: submission/reports/eval-production-peak.json
+  (không gửi trace lên Langfuse)

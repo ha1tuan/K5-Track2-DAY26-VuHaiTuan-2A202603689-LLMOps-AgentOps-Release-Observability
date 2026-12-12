@@ -1,0 +1,33 @@
+dataset_version = ds-d81031c48c
+
+### Bang chung CP2: 2 ticket minh hoa field yeu nhat (priority / escalate) tren v1
+
+[T002] needs_lookup=True  trace_id(v1)=None
+  ticket     : Đơn LX887507 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở bưu cục Vinh.
+  gold       : priority=P2 escalate=False category=sai_dia_chi
+  v1 output  : priority=P3 escalate=False category=sai_dia_chi
+  v1 correct : {'category': True, 'priority': False, 'escalate': True}
+  v2 output  : priority=P2 escalate=False category=sai_dia_chi  -> correct {'category': True, 'priority': True, 'escalate': True}
+
+[T001] needs_lookup=True  trace_id(v1)=None
+  ticket     : Tôi chờ đơn LX730226 (bình hoa thủy tinh) đã quá hạn 2 ngày, tra cứu thì vẫn 'đang vận chuyển' ở kho Huế.
+  gold       : priority=P2 escalate=False category=giao_tre
+  v1 output  : priority=P2 escalate=True category=giao_tre
+  v1 correct : {'category': True, 'priority': True, 'escalate': False}
+  v2 output  : priority=P2 escalate=False category=giao_tre  -> correct {'category': True, 'priority': True, 'escalate': True}
+
+
+### Bang chung CP4: so sanh v1 vs v2 tren cung ticket
+ticket     v1 lat   v2 lat    v1 cost    v2 cost  v1->v2 dung
+T001       1009.0   1102.2   0.000064   0.000099  2/3 -> 3/3
+T002       1007.6   1101.2   0.000064   0.000100  2/3 -> 3/3
+T039       1023.4   1116.6   0.000066   0.000101  2/3 -> 3/3
+T051        769.1    862.3   0.000058   0.000093  2/3 -> 2/3
+
+
+### Bang chung CP5: v3-hotfix (logix-pro) tren cung ticket, so voi v2
+ticket     v2 lat   v3 lat    v2 cost    v3 cost  ty le cost
+T001       1102.2   1969.0   0.000099   0.001657  16.7x
+T002       1101.2   1972.6   0.000100   0.001660  16.7x
+T039       1116.6   1986.0   0.000101   0.001690  16.7x
+T051        862.3   1704.9   0.000093   0.001548  16.7x

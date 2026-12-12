@@ -1,0 +1,65 @@
+{
+  "name": "logix-ops-triage",
+  "versions": [
+    {
+      "version": 1,
+      "digest": "sha256:417e8368e80dc27a",
+      "bundle_path": "release/bundles/v1.yaml",
+      "model": "logix-mini",
+      "commit_message": "v1 baseline production",
+      "created_at": "2026-12-12T08:04:40+00:00",
+      "langfuse_version": null
+    },
+    {
+      "version": 2,
+      "digest": "sha256:69fc42133faa3405",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2: thêm luật rõ ràng cho P1/P2/P3 và điều kiện escalate, kèm một ví dụ mẫu. Nhắm vào priority_acc 60% và escalate_acc 60% của v1 (report eval-v1-417e8368). Giữ nguyên model logix-mini, temperature 0.2, max_tokens 256 và tool schema order_id.",
+      "created_at": "2026-12-12T08:06:12+00:00",
+      "langfuse_version": null
+    },
+    {
+      "version": 3,
+      "digest": "sha256:d7b879937747823a",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-pro",
+      "commit_message": "Nâng model để tăng chất lượng phân loại",
+      "created_at": "2026-12-12T08:06:31+00:00",
+      "langfuse_version": null
+    }
+  ],
+  "labels": {
+    "production": 2
+  },
+  "label_history": [
+    {
+      "label": "production",
+      "from": null,
+      "to": 1,
+      "at": "2026-12-12T08:04:40+00:00",
+      "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T08:06:16+00:00",
+      "reason": "rel-a403191b0c: gate PASS (gate-v1)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T08:06:39+00:00",
+      "reason": "rel-4f600fcaf5: override emergency-promotion-v1 dù gate FAIL — Sales ep phat hanh trong toi nay; gate FAIL vi cost 16.7x va p95 1.74x, khong vi chat luong. Chap nhan rui ro chi phi trong toi da, se rollback ngay sau khi do tai production. (INC-1842)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T08:06:46+00:00",
+      "reason": "rollback: Production v3 (logix-pro) dot cost/item len 16.7x va p95 len 1.74x so voi v2; khong ben vung o tai that. Dua nhan production ve v2. (INC-1842)"
+    }
+  ]
+}

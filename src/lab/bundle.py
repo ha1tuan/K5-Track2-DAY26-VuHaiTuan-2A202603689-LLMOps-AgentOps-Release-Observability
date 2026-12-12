@@ -25,8 +25,14 @@ def compute_digest(data: dict) -> str:
     - Đổi bất kỳ giá trị nào trong PINNED_FIELDS (ví dụ temperature 0.2 -> 0.3) phải ra digest khác.
     - Định dạng trả về: "sha256:" + 16 ký tự hex đầu tiên của SHA-256, ví dụ "sha256:3f2a9c0d11b4e7aa".
     """
-    # TODO CP2: hoàn thành hàm này (gợi ý: chuẩn hóa thành chuỗi JSON rồi băm).
-    raise NotImplementedError("TODO CP2: compute_digest")
+    # Chỉ giữ các trường pinned CÓ MẶT trong data: trường mô tả (name, description, commit_message)
+    # không được làm đổi digest, và "thiếu params" phải khác "params = {}".
+    pinned = {k: data[k] for k in PINNED_FIELDS if k in data}
+    # sort_keys=True chuẩn hóa thứ tự key ở mọi mức lồng nhau -> digest không phụ thuộc thứ tự khai báo.
+    # separators cố định để không có khoảng trắng tùy ý; ensure_ascii=False để prompt tiếng Việt
+    # luôn được băm trên đúng một dạng chuỗi (UTF-8) duy nhất.
+    canonical = json.dumps(pinned, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return "sha256:" + _sha(canonical)[:16]
 
 
 @dataclass

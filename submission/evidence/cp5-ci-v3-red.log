@@ -1,0 +1,14 @@
+baseline  v2 sha256:69fc42133faa3405
+  n=20 (chấm 20, coverage 100.0%) | score 91.7% [cat 100.0%, pri 90.0%, esc 85.0%] | json_valid 100.0% | tool_err 0.0% | p95 1178 ms | cost/item $0.000099
+candidate v3-hotfix.yaml sha256:d7b879937747823a
+  n=20 (chấm 20, coverage 100.0%) | score 96.7% [cat 100.0%, pri 90.0%, esc 100.0%] | json_valid 100.0% | tool_err 0.0% | p95 2045 ms | cost/item $0.001649
+
+GATE (gate-v1): FAIL
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [OK ] score_drop              -0.0500 <= 0.02
+  [X  ] p95_latency_ratio        1.7358 <= 1.3
+  [X  ] cost_ratio              16.6566 <= 2.0
+  - check p95_latency_ratio không đạt: 1.735761 <= 1.3 là sai
+  - check cost_ratio không đạt: 16.656566 <= 2.0 là sai
+exit code = 1 (1=FAIL -> chan merge)

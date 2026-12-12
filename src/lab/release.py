@@ -63,8 +63,64 @@ def decide_and_record(*, release_id: str, gate_result: dict, candidate, baseline
        stage = "production"; override = dict override (nếu có) hoặc None;
        production_version_after = version đang giữ nhãn production SAU khi xử lý xong.
     """
-    # TODO CP4: hoàn thành hàm này.
-    raise NotImplementedError("TODO CP4: decide_and_record")
+    decision = gate_result["decision"]
+
+    # --- Kiểm tra override TRƯỚC khi làm bất cứ việc gì có tác dụng phụ ---
+    # Override không hợp lệ phải raise, không ghi audit, không promote.
+    if override is not None:
+        name = override.get("name")
+        reason = override.get("reason")
+        ticket = override.get("ticket")
+        if name not in (policy.get("allowed_overrides") or []):
+            raise ValueError(f"Override '{name}' không nằm trong allowed_overrides={policy.get('allowed_overrides')}")
+        for field, value in (("reason", reason), ("ticket", ticket)):
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"Override cần '{field}' là chuỗi không rỗng để lưu vết (ai, vì sao, ticket nào).")
+
+    # --- Luật 1: luôn đăng ký candidate. Version bất biến; cùng digest -> trả lại version cũ. ---
+    entry = registry.register(candidate)
+
+    # --- Luật 2: chọn hành động ---
+    if decision == "PASS":
+        action = "promoted"
+    elif override is not None:
+        # Gate không PASS nhưng có override hợp lệ: vẫn lên production, nhưng audit ghi rõ là đường khẩn cấp.
+        action = "override-promoted"
+    elif decision == "FAIL":
+        action = "blocked"          # đủ bằng chứng và có check hỏng -> không đụng production
+    else:
+        action = "paused"           # INCONCLUSIVE -> chưa đủ bằng chứng, chờ thêm, không promote
+
+    if action in ("promoted", "override-promoted"):
+        if action == "promoted":
+            label_reason = f"{release_id}: gate PASS ({gate_result.get('policy_version', policy['policy_version'])})"
+        else:
+            label_reason = (f"{release_id}: override {override['name']} dù gate {decision} "
+                            f"— {override['reason']} ({override['ticket']})")
+        registry.set_label(entry["version"], "production", reason=label_reason)
+
+    production_after = registry.by_label("production")
+
+    # --- Luật 3: ghi đúng MỘT bản ghi audit, đủ các key trong AUDIT_FIELDS ---
+    record = {
+        "release_id": release_id,
+        "timestamp": now(),
+        "actor": actor,
+        "stage": "production",
+        "decision": decision,
+        "action": action,
+        "candidate_version": entry["version"],
+        "candidate_digest": entry["digest"],
+        "baseline_version": baseline_entry["version"] if baseline_entry else None,
+        "baseline_digest": baseline_entry["digest"] if baseline_entry else None,
+        "policy_version": policy["policy_version"],
+        "dataset_version": dataset_version,
+        "evidence": evidence,
+        "override": override,
+        "production_version_after": production_after["version"] if production_after else None,
+    }
+    append_audit(audit_path, record)
+    return record
 
 
 # ---------------------------------------------------------------------------

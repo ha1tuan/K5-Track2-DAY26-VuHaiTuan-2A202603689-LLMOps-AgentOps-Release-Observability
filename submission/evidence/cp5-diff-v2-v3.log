@@ -1,0 +1,5 @@
+v2.yaml sha256:69fc42133faa3405  vs  v3-hotfix.yaml sha256:d7b879937747823a
+Trường pinned khác nhau: ['model']
+  model:
+    - "logix-mini"
+    + "logix-pro"

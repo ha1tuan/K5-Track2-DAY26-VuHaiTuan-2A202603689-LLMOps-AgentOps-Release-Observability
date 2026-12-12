@@ -1,0 +1,3 @@
+  n=20 (chấm 20, coverage 100.0%) | score 91.7% [cat 100.0%, pri 90.0%, esc 85.0%] | json_valid 100.0% | tool_err 0.0% | p95 1178 ms | cost/item $0.000099
+  report: submission/reports/eval-production-v2-main.json
+  (không gửi trace lên Langfuse)
